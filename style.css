@@ -35,6 +35,11 @@ main.shell{padding-top:27px;min-height:calc(100vh - 130px)}
 .measure h2{font-size:14px;color:var(--muted);font-weight:650}
 .measure strong{font-size:32px;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.045em;display:block;margin:5px 0}
 .measure p{font-size:13px;color:var(--muted)}
+.measure-astra{background:#eef5fb;border-color:#cfdfeb}
+.measure-astra strong{color:#255475}
+.coverage-links{display:grid;gap:3px;list-style:none;margin:7px 0 0;padding:0}
+.coverage-links button{border:0;padding:0;background:none;color:#204966;text-align:left;text-decoration:underline;text-underline-offset:3px;font-size:13px;overflow-wrap:anywhere}
+.score-scope{margin:-12px 0 20px;color:var(--muted);font-size:14px}
 .panel{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 20px}
 .section-head h2{font-size:22px;letter-spacing:-.025em}

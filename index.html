@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="./favicon.svg">
-<link rel="stylesheet" href="./style.css">
-<script src="./app.js" defer></script>
+<link rel="stylesheet" href="./style.css?v=a5e638f9869e">
+<script src="./app.js?v=8fddfecf7099" defer></script>
 </head>
 <body>
 <header class="top">
@@ -26,17 +26,18 @@
       <div class="hero-copy">
         <p>家务任务 · 评测记录</p>
         <h1>Task Replay</h1>
-        <p class="hero-desc">探索 100 道家务任务的历史评测成绩，逐题查看模型表现。</p>
-        <div class="hero-meta"><span>R42 · 7 题 × 2 模型</span><span id="stamp"></span></div>
+        <p class="hero-desc">追踪 Sol (max) 在 100 道家务任务上的成功覆盖。</p>
+        <div class="hero-meta"><span>Sol (max) · 100 道题</span><span id="stamp"></span></div>
       </div>
       <button id="feature" class="hero-media" type="button" hidden>
-        <img id="feature-img" alt="厨房咖啡角的机器人第一视角">
-        <span class="feature-label"><span class="play-icon" aria-hidden="true">▶</span> 布置厨房咖啡角 · Astra (high)</span>
+        <img id="feature-img" alt="">
+        <span class="feature-label"><span class="play-icon" aria-hidden="true">▶</span> <span id="feature-name"></span></span>
       </button>
     </div>
     <div class="measures" id="measures"></div>
+    <p class="score-scope" id="score-scope" hidden></p>
     <section class="panel run-panel" aria-labelledby="r42-title">
-      <div class="section-head"><div><h2 id="r42-title">R42 同题对照</h2><p>7 道短预算题 · 所有分数均以原生回执为准</p><p id="paired-live"></p></div><a class="text-link" href="#replay">浏览全部任务</a></div>
+      <div class="section-head"><div><h2 id="r42-title">R42 主批对照</h2><p>主批 7 道短预算题，每个模型各跑一次</p><p id="paired-live"></p></div><a class="text-link" href="#replay">浏览全部任务</a></div>
       <div class="table-wrap"><table id="live-table"><thead><tr><th>任务</th><th>Sol <small>max</small></th><th>Astra <small>high</small></th></tr></thead><tbody></tbody></table></div>
     </section>
   </section>

@@ -4,6 +4,8 @@ const get = (id) => document.getElementById(id);
 const publicSite = document.documentElement.dataset.site === "public";
 const posterFor = (entry) => entry && (publicSite ? entry.posterUrl : "/poster/" + entry.id);
 const videoFor = (entry) => publicSite ? entry.videoUrl : "/video/" + entry.id;
+const solMax = "Sol (max)";
+const astraHigh = "Astra (high)";
 function element(tag, text, className) {
   const item = document.createElement(tag);
   if (text !== undefined) item.textContent = text;
@@ -62,6 +64,40 @@ function runCell(cell, r) {
   cell.append(box);
 }
 
+function renderPublicCoverage(videos) {
+  const sol = videos.filter((r) => r.eligible && r.model === solMax);
+  const tested = new Set(sol.map((r) => r.task));
+  const passed = new Set(sol.filter((r) => r.q === 1).map((r) => r.task));
+  const astraOnly = new Map();
+  for (const row of videos.filter((r) => r.eligible && r.model === astraHigh && r.q === 1).sort(priority)) {
+    if (!passed.has(row.task) && !astraOnly.has(row.task)) astraOnly.set(row.task, row);
+  }
+  const astra = summary("Astra 补充", count(astraOnly.size) + " 道", "Sol 尚未成功，Astra 已成功");
+  astra.classList.add("measure-astra");
+  if (astraOnly.size) {
+    const links = element("ul", undefined, "coverage-links");
+    for (const row of [...astraOnly.values()].sort((a, b) => a.task - b.task)) {
+      const item = element("li");
+      item.append(button(taskCode(row.task) + " " + row.title, () => openDetail(row.task, row.id)));
+      links.append(item);
+    }
+    astra.append(links);
+  }
+  get("measures").replaceChildren(
+    summary("Sol (max) 至少成功过一次", passed.size + " / " + payload.tasks.length, "有效回合达到 Q=1，按题去重"),
+    summary("Sol 已测未成功", count(tested.size - passed.size), "有有效评分，尚无完整成功"),
+    summary("Sol 暂无有效成绩", count(payload.tasks.length - tested.size), "尚无有效评分回合"),
+    astra
+  );
+  const isolated = (payload.coverage?.isolatedSolWins ?? []).filter((task) => !passed.has(task));
+  const scope = get("score-scope");
+  if (scope && isolated.length) {
+    scope.textContent = "Sol 原生记录有 " + (passed.size + isolated.length) + " 道曾成功，其中 " + isolated.length +
+      " 道仅在已隔离的 GPU 上成功。有效覆盖按现行评测规则统计。";
+    scope.hidden = false;
+  }
+}
+
 function renderProgress() {
   const {live, videos} = payload;
   const settled = live.cases.filter((r) => r.phase === "scored");
@@ -70,21 +106,14 @@ function renderProgress() {
   const playable = videos.filter((r) => r.playable);
   get("stamp").textContent = (publicSite ? "评测快照 · " : "更新 · ") + when(publicSite ? payload.snapshot : live.updated);
   if (publicSite) {
-    const tested = new Set(videos.filter((r) => r.eligible).map((r) => r.task));
-    const passed = new Set(videos.filter((r) => r.eligible && r.q === 1).map((r) => r.task));
-    get("measures").replaceChildren(
-      summary("至少成功过一次", passed.size + " / " + payload.tasks.length, "Sol 或 Astra 的历史有效回合"),
-      summary("测过但未通过", count(tested.size - passed.size), "有原生评分，尚无完整成功"),
-      summary("暂无有效成绩", count(payload.tasks.length - tested.size), "按任务计数"),
-      summary("公开视频", count(playable.length), "在题目详情中播放")
-    );
+    renderPublicCoverage(videos);
   } else {
-  get("measures").replaceChildren(
-    summary("已出分", settled.length + " / " + count(live.expected), settled.filter((r) => r.archive).length + " 个回合已归档"),
-    summary("完整通过", successes + " / " + settled.length, "分母为 R42 已出分回合"),
-    summary("执行中", String(executing.length), "本轮 " + live.cases.filter((r) => r.phase === "native_loading").length + " 加载 · " + live.cases.filter((r) => r.phase === "queued").length + " 排队"),
-    summary("历史录像", count(playable.length), "覆盖 " + new Set(playable.map((r) => r.task)).size + " 道不同的题")
-  );
+    get("measures").replaceChildren(
+      summary("已出分", settled.length + " / " + count(live.expected), settled.filter((r) => r.archive).length + " 个回合已归档"),
+      summary("完整通过", successes + " / " + settled.length, "分母为 R42 已出分回合"),
+      summary("执行中", String(executing.length), "本轮 " + live.cases.filter((r) => r.phase === "native_loading").length + " 加载 · " + live.cases.filter((r) => r.phase === "queued").length + " 排队"),
+      summary("历史录像", count(playable.length), "覆盖 " + new Set(playable.map((r) => r.task)).size + " 道不同的题")
+    );
   }
   const group = new Map();
   for (const r of live.cases) {
@@ -93,18 +122,21 @@ function renderProgress() {
   }
   const body = get("live-table").tBodies[0];
   body.replaceChildren();
-  const paired = [...group.values()].filter((pair) => ["Sol (max)", "Astra (high)"].every((name) => pair.get(name)?.q != null));
+  const paired = [...group.values()].filter((pair) => [solMax, astraHigh].every((name) => pair.get(name)?.q != null));
   const average = (name) => score(paired.reduce((sum, pair) => sum + pair.get(name).q, 0) / paired.length);
-  get("paired-live").textContent = paired.length ? "已配对 " + paired.length + " / " + group.size + " 题 · 平均 Q  Sol " + average("Sol (max)") + " / Astra " + average("Astra (high)") : "";
+  get("paired-live").textContent = paired.length ? "已配对 " + paired.length + " / " + group.size + " 题 · 平均 Q  Sol " + average(solMax) + " / Astra " + average(astraHigh) : "";
   for (const pair of group.values()) {
     const row = body.insertRow();
     taskLabel(row.insertCell(), pair.values().next().value);
-    runCell(row.insertCell(), pair.get("Sol (max)"));
-    runCell(row.insertCell(), pair.get("Astra (high)"));
+    runCell(row.insertCell(), pair.get(solMax));
+    runCell(row.insertCell(), pair.get(astraHigh));
   }
-  const featured = live.cases.find((r) => r.task === 10 && r.model === "Astra (high)" && r.media);
+  const featured = live.cases.find((r) => r.media && (publicSite ? r.task === 67 && r.model === solMax && r.success : r.task === 10 && r.model === astraHigh));
   if (featured && posterFor(byID.get(featured.media)) && get("feature").dataset.media !== featured.media) {
     get("feature").dataset.media = featured.media;
+    get("feature").dataset.task = featured.task;
+    if (get("feature-name")) get("feature-name").textContent = featured.title + " · " + featured.model;
+    get("feature-img").alt = featured.title + "的机器人第一视角";
     get("feature-img").src = posterFor(byID.get(featured.media));
     get("feature").hidden = false;
   }
@@ -239,7 +271,7 @@ function openDetail(task, id, selected) {
     get("run-meta").textContent = [
       entry.run, entry.model, entry.instance != null ? "实例 " + entry.instance : "",
       entry.seed != null ? "种子 " + entry.seed : "", entry.steps != null ? count(entry.steps) + " 步" : "",
-      entry.budget ? "预算 × " + entry.budget : "", entry.reason, entry.note,
+      entry.budget ? "预算 × " + entry.budget : "", entry.reason, entry.note, entry.eligibilityNote,
     ].filter(Boolean).join(" · ");
   }
   get("attempts").replaceChildren(...list.map((entry) => {
@@ -249,7 +281,8 @@ function openDetail(task, id, selected) {
     const label = element("span");
     label.append(element("span",entry.run + " · " + entry.model),
       element("span",entry.instance == null ? "" : "实例 " + entry.instance + " · 种子 " + count(entry.seed),"small"));
-    btn.append(label, element("span", "Q " + score(entry.q),"badge" + (entry.q === 1 && entry.eligible ? " good" : "")));
+    const evidenceLabel = entry.q != null && !entry.eligible ? "（未计入）" : "";
+    btn.append(label, element("span", "Q " + score(entry.q) + evidenceLabel,"badge" + (entry.q === 1 && entry.eligible ? " good" : "")));
     return btn;
   }));
   select(byID.get(id) || list[0]);
@@ -293,7 +326,7 @@ async function refresh() {
   }
 }
 
-get("feature").addEventListener("click",()=>openDetail(10,get("feature").dataset.media));
+get("feature").addEventListener("click",()=>openDetail(Number(get("feature").dataset.task),get("feature").dataset.media));
 get("feature-img").addEventListener("error",()=>{get("feature").hidden=true;});
 get("player").addEventListener("error",()=>{if(get("detail").open && get("player").getAttribute("src")) {
   get("video-message").textContent = publicSite ? "录像暂时无法加载。" : "播放暂不可用。可在录像清单中查看原始证据包。";
