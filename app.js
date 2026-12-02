@@ -89,13 +89,6 @@ function renderPublicCoverage(videos) {
     summary("Sol 暂无有效成绩", count(payload.tasks.length - tested.size), "尚无有效评分回合"),
     astra
   );
-  const isolated = (payload.coverage?.isolatedSolWins ?? []).filter((task) => !passed.has(task));
-  const scope = get("score-scope");
-  if (scope && isolated.length) {
-    scope.textContent = "Sol 原生记录有 " + (passed.size + isolated.length) + " 道曾成功，其中 " + isolated.length +
-      " 道仅在已隔离的 GPU 上成功。有效覆盖按现行评测规则统计。";
-    scope.hidden = false;
-  }
 }
 
 function renderProgress() {
