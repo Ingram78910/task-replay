@@ -1,0 +1,214 @@
+﻿task,title,run,model,instance,seed,budget,q,steps
+0,打开收音机,R4,Sol (max),301,2,3.0,1.0,548
+42,切洋葱,R10,Sol (max),301,0,3.0,0.0,368
+42,切洋葱,R10,Sol (max),301,1,3.0,0.75,5275
+42,切洋葱,R10,Sol (max),301,3,3.0,1.0,3469
+1,捡拾垃圾,R11,Sol (max),301,0,3.0,1.0,2116
+1,捡拾垃圾,R11,Sol (max),301,1,3.0,1.0,2210
+1,捡拾垃圾,R11,Sol (max),301,3,3.0,1.0,2825
+0,打开收音机,R13,Sol (max),301,0,3.0,1.0,557
+0,打开收音机,R13,Sol (max),301,1,3.0,1.0,412
+0,打开收音机,R13,Sol (max),301,3,3.0,1.0,579
+42,切洋葱,R13,Sol (max),301,0,3.0,1.0,5183
+10,布置厨房咖啡角,R18,Sol (max),301,0,3.0,0.3333333333333333,9401
+10,布置厨房咖啡角,R18,Sol (max),301,1,1.0,0.16666666666666666,9379
+10,布置厨房咖啡角,R18,Sol (max),301,3,1.0,0.3333333333333333,5762
+29,Clean up your desk,R18,Sol (max),301,0,3.0,1.0,12981
+29,Clean up your desk,R18,Sol (max),301,1,1.0,0.45454545454545453,11138
+29,Clean up your desk,R18,Sol (max),301,3,1.0,0.36363636363636365,9914
+56,Make rose centerpieces,R18,Sol (max),301,0,3.0,0.75,4207
+56,Make rose centerpieces,R18,Sol (max),301,1,1.0,0.5,3618
+56,Make rose centerpieces,R18,Sol (max),301,3,1.0,1.0,1584
+60,Scrubbing bathroom floor,R18,Sol (max),301,0,3.0,1.0,3960
+60,Scrubbing bathroom floor,R18,Sol (max),301,1,1.0,1.0,4268
+60,Scrubbing bathroom floor,R18,Sol (max),301,3,1.0,1.0,3591
+92,Installing a scanner,R18,Sol (max),301,0,3.0,0.5,1727
+92,Installing a scanner,R18,Sol (max),301,1,1.0,1.0,1291
+92,Installing a scanner,R18,Sol (max),301,3,1.0,1.0,4850
+17,Bringing water,R19,Sol (max),301,0,1.0,1.0,7698
+17,Bringing water,R19,Sol (max),301,1,1.0,1.0,4708
+38,Spraying for bugs,R19,Sol (max),301,0,1.0,1.0,1872
+38,Spraying for bugs,R19,Sol (max),301,1,1.0,1.0,1447
+40,Make microwave popcorn,R19,Sol (max),301,0,1.0,1.0,2216
+40,Make microwave popcorn,R19,Sol (max),301,1,1.0,1.0,2314
+72,Cook a frozen pie,R19,Sol (max),301,0,1.0,0.5,8659
+72,Cook a frozen pie,R19,Sol (max),301,1,1.0,0.0,2901
+96,烹煮嫩茎西兰花,R19,Sol (max),301,0,1.0,0.09090909090909091,6926
+96,烹煮嫩茎西兰花,R19,Sol (max),301,1,1.0,0.6363636363636364,2532
+0,打开收音机,R20,Sol (max),303,0,1.0,1.0,404
+0,打开收音机,R20,Sol (max),309,0,1.0,1.0,375
+0,打开收音机,R20,Sol (max),310,0,1.0,1.0,975
+0,打开收音机,R21,Sol (max),303,0,1.0,1.0,476
+0,打开收音机,R21,Sol (max),301,0,1.0,1.0,523
+0,打开收音机,R21,Sol (max),301,1,1.0,1.0,589
+0,打开收音机,R21,Sol (max),301,3,1.0,1.0,748
+1,捡拾垃圾,R21,Sol (max),301,0,1.0,0.0,1278
+1,捡拾垃圾,R21,Sol (max),301,1,1.0,1.0,2674
+1,捡拾垃圾,R21,Sol (max),301,3,1.0,1.0,2939
+42,切洋葱,R21,Sol (max),301,0,1.0,0.5,2462
+42,切洋葱,R21,Sol (max),301,1,1.0,0.0,1870
+42,切洋葱,R21,Sol (max),301,3,1.0,0.5,2452
+6,Hiding easter eggs,R21,Sol (max),306,0,1.0,0.0,6967
+6,Hiding easter eggs,R21,Sol (max),307,0,1.0,1.0,10647
+8,Rearranging kitchen furniture,R21,Sol (max),305,0,1.0,1.0,9152
+8,Rearranging kitchen furniture,R21,Sol (max),310,0,1.0,1.0,5637
+12,Preparing lunch box,R21,Sol (max),301,0,1.0,0.6666666666666666,6171
+12,Preparing lunch box,R21,Sol (max),302,0,1.0,1.0,8304
+22,Putting shoes on rack,R21,Sol (max),301,0,1.0,0.6,1952
+22,Putting shoes on rack,R21,Sol (max),302,0,1.0,0.6,2162
+32,Wash a baseball cap,R21,Sol (max),301,0,1.0,1.0,8982
+32,Wash a baseball cap,R21,Sol (max),302,0,1.0,1.0,5442
+34,Hanging pictures,R21,Sol (max),301,0,1.0,0.0,3053
+34,Hanging pictures,R21,Sol (max),302,0,1.0,1.0,1534
+35,把相机装到三脚架上,R21,Sol (max),301,0,1.0,0.0,4436
+35,把相机装到三脚架上,R21,Sol (max),302,0,1.0,0.0,3854
+45,Cook hot dogs,R21,Sol (max),301,0,1.0,1.0,8309
+45,Cook hot dogs,R21,Sol (max),302,0,1.0,1.0,8560
+46,Cook bacon,R21,Sol (max),301,0,1.0,0.0,7283
+46,Cook bacon,R21,Sol (max),302,0,1.0,1.0,5444
+69,Vacuuming floors,R22,Sol (max),301,0,1.0,0.0,1655
+74,Carrying out garden furniture,R22,Sol (max),301,0,1.0,0.5,5726
+77,Installing a modem,R22,Sol (max),301,0,1.0,0.0,1086
+81,Packing meal for delivery,R22,Sol (max),301,0,1.0,0.16666666666666666,3282
+82,Store batteries,R22,Sol (max),301,0,1.0,0.6666666666666666,1759
+84,Tidying bathroom,R22,Sol (max),301,0,1.0,1.0,4806
+88,Rearrange your room,R22,Sol (max),301,0,1.0,0.6666666666666666,6227
+93,清洁键盘,R22,Sol (max),301,0,1.0,0.0,2022
+95,Cook brussels sprouts,R22,Sol (max),301,0,1.0,0.23076923076923078,6597
+98,Laying tile floors,R22,Sol (max),301,0,1.0,1.0,13379
+99,Sorting books on shelf,R22,Sol (max),301,0,1.0,1.0,4467
+66,Turning out all lights before sleep,R24,Sol (max),301,0,1.0,0.0,3841
+47,Freeze pies,R25,Sol (max),301,0,1.0,0.0,14082
+53,收拾客厅,R25,Sol (max),301,0,1.0,1.0,4102
+55,Re shelving library books,R25,Sol (max),301,0,1.0,0.6666666666666666,5940
+62,切半鸡蛋,R25,Sol (max),301,0,1.0,1.0,2550
+76,处理玻璃废品,R25,Sol (max),301,0,1.0,1.0,3430
+78,安装柜门,R25,Sol (max),301,0,1.0,0.0,1690
+79,Polishing shoes,R25,Sol (max),301,0,1.0,0.16666666666666666,3593
+80,清理碎玻璃,R25,Sol (max),301,0,1.0,1.0,5045
+86,Make gift bags for baby showers,R25,Sol (max),301,0,1.0,0.6666666666666666,6022
+89,安装传真机,R25,Sol (max),301,0,1.0,1.0,5194
+94,Dispose of batteries,R25,Sol (max),301,0,1.0,0.25,1414
+97,Setup a bar for a cocktail party,R25,Sol (max),301,0,1.0,0.0,799
+55,Re shelving library books,R25,Sol (max),302,1,1.0,0.3333333333333333,3126
+66,Turning out all lights before sleep,R25,Sol (max),302,1,1.0,0.0,6349
+69,Vacuuming floors,R25,Sol (max),302,1,1.0,1.0,1340
+74,Carrying out garden furniture,R25,Sol (max),302,1,1.0,0.0,16584
+77,Installing a modem,R25,Sol (max),302,1,1.0,1.0,1228
+78,安装柜门,R25,Sol (max),302,1,1.0,1.0,3699
+79,Polishing shoes,R25,Sol (max),302,1,1.0,0.6666666666666666,13649
+81,Packing meal for delivery,R25,Sol (max),302,1,1.0,1.0,4951
+82,Store batteries,R25,Sol (max),302,1,1.0,0.0,5615
+86,Make gift bags for baby showers,R25,Sol (max),302,1,1.0,0.0,2137
+88,Rearrange your room,R25,Sol (max),302,1,1.0,1.0,3828
+93,清洁键盘,R25,Sol (max),302,1,1.0,0.0,1145
+94,Dispose of batteries,R25,Sol (max),302,1,1.0,0.25,1376
+95,Cook brussels sprouts,R25,Sol (max),302,1,1.0,0.23076923076923078,10674
+97,Setup a bar for a cocktail party,R25,Sol (max),302,1,1.0,0.75,6033
+5,Setting mousetraps,R26,Sol (max),301,0,1.0,0.6666666666666666,1999
+11,Putting dishes away after cleaning,R26,Sol (max),301,0,1.0,0.14285714285714285,3481
+18,收拾卧室,R26,Sol (max),301,0,1.0,1.0,3058
+19,Outfit a basic toolbox,R26,Sol (max),301,0,1.0,1.0,4858
+20,Sorting vegetables,R26,Sol (max),301,0,1.0,0.9230769230769231,8339
+30,Setting the fire,R26,Sol (max),301,0,1.0,1.0,5483
+31,Clean boxing gloves,R26,Sol (max),301,0,1.0,1.0,4050
+44,Chopping wood,R26,Sol (max),301,0,1.0,1.0,4764
+51,Cook a brisket,R26,Sol (max),301,0,1.0,1.0,3915
+54,收拾玩具,R26,Sol (max),301,0,1.0,1.0,7975
+57,清扫车库,R26,Sol (max),301,0,1.0,0.0,5667
+59,Organizing art supplies,R26,Sol (max),301,0,1.0,1.0,2573
+67,餐后食物装盒,R26,Sol (max),301,0,1.0,0.3333333333333333,10004
+68,清理树枝,R26,Sol (max),301,0,1.0,1.0,17328
+70,Thawing frozen food,R26,Sol (max),301,0,1.0,0.2222222222222222,6364
+75,Put together a basic pruning kit,R26,Sol (max),301,0,1.0,1.0,3823
+83,Store honey,R26,Sol (max),301,0,1.0,0.0,964
+87,Collecting aluminum cans,R26,Sol (max),301,0,1.0,0.8333333333333334,6871
+90,厨余堆肥,R26,Sol (max),301,0,1.0,0.0,2108
+91,Store produce,R26,Sol (max),301,0,1.0,0.0,3540
+7,Picking up toys,R26,Sol (max),301,0,1.0,1.0,9842
+9,Putting up christmas decorations inside,R26,Sol (max),301,0,1.0,0.8888888888888888,5554
+13,Loading the car,R26,Sol (max),301,0,1.0,0.3333333333333333,15224
+14,把杂货搬回家,R26,Sol (max),301,0,1.0,0.0,2557
+15,Bringing in wood,R26,Sol (max),301,0,1.0,0.0,3408
+16,Moving boxes to storage,R26,Sol (max),301,0,1.0,1.0,5710
+21,收集儿童玩具,R26,Sol (max),301,0,1.0,1.0,5877
+23,Boxing books up for storage,R26,Sol (max),301,0,1.0,1.0,10021
+24,Storing food,R26,Sol (max),301,0,1.0,0.75,10266
+25,Clearing food from table into fridge,R26,Sol (max),301,0,1.0,0.2,2671
+27,整理浴室用品,R26,Sol (max),301,0,1.0,0.125,8243
+28,Getting organized for work,R26,Sol (max),301,0,1.0,0.0,2146
+33,Wash dog toys,R26,Sol (max),301,0,1.0,0.0,1007
+36,Clean a patio,R26,Sol (max),301,0,1.0,0.0,2667
+37,Clean a trumpet,R26,Sol (max),301,0,1.0,1.0,1646
+39,Spraying fruit trees,R26,Sol (max),301,0,1.0,0.0,3943
+41,Cook cabbage,R26,Sol (max),301,0,1.0,0.0,7971
+48,Canning food,R26,Sol (max),301,0,1.0,0.0,4840
+49,Make pizza,R26,Sol (max),301,0,1.0,0.0,14459
+58,Stacking wood,R26,Sol (max),301,0,1.0,1.0,5965
+61,Bringing paper to recycling,R26,Sol (max),301,0,1.0,0.0,5207
+64,Setting the table,R26,Sol (max),301,0,1.0,0.0,7794
+71,Clean your rusty garden tools,R26,Sol (max),301,0,1.0,0.0,13649
+73,Organizing school stuff,R26,Sol (max),301,0,1.0,0.0,2803
+85,把脏餐具放进水槽,R26,Sol (max),301,0,1.0,0.0,3125
+4,Can meat,R26,Sol (max),302,1,1.0,0.0,8313
+9,Putting up christmas decorations inside,R26,Sol (max),302,1,1.0,1.0,6972
+13,Loading the car,R26,Sol (max),302,1,1.0,1.0,10070
+14,把杂货搬回家,R26,Sol (max),302,1,1.0,1.0,12470
+15,Bringing in wood,R26,Sol (max),302,1,1.0,1.0,7836
+25,Clearing food from table into fridge,R26,Sol (max),302,1,1.0,1.0,12548
+27,整理浴室用品,R26,Sol (max),302,1,1.0,0.0,4295
+28,Getting organized for work,R26,Sol (max),302,1,1.0,0.0,4036
+33,Wash dog toys,R26,Sol (max),302,1,1.0,0.3333333333333333,16834
+36,Clean a patio,R26,Sol (max),302,1,1.0,0.0,5287
+39,Spraying fruit trees,R26,Sol (max),302,1,1.0,1.0,4657
+41,Cook cabbage,R26,Sol (max),302,1,1.0,0.0,672
+43,Slicing vegetables,R26,Sol (max),302,1,1.0,0.0,10550
+49,Make pizza,R26,Sol (max),302,1,1.0,0.0,3496
+61,Bringing paper to recycling,R26,Sol (max),302,1,1.0,0.0,8885
+64,Setting the table,R26,Sol (max),302,1,1.0,0.25,25399
+71,Clean your rusty garden tools,R26,Sol (max),302,1,1.0,0.6,16149
+73,Organizing school stuff,R26,Sol (max),302,1,1.0,1.0,11863
+85,把脏餐具放进水槽,R26,Sol (max),302,1,1.0,1.0,15569
+61,Bringing paper to recycling,R29,Sol (max),302,1,1.0,0.0,16344
+5,Setting mousetraps,R38,Sol (max),301,0,1.0,1.0,2251
+14,把杂货搬回家,R38,Sol (max),301,0,1.0,0.0,6765
+15,Bringing in wood,R38,Sol (max),301,0,1.0,0.3333333333333333,4520
+20,Sorting vegetables,R38,Sol (max),301,0,1.0,1.0,12266
+35,把相机装到三脚架上,R38,Sol (max),301,0,1.0,0.0,1684
+53,收拾客厅,R38,Sol (max),301,0,1.0,1.0,5045
+55,Re shelving library books,R38,Sol (max),301,0,1.0,1.0,5626
+63,Installing smoke detectors,R38,Sol (max),301,0,1.0,1.0,2763
+65,Unloading the car,R38,Sol (max),301,0,1.0,0.0,3469
+66,Turning out all lights before sleep,R38,Sol (max),301,0,1.0,0.4,12803
+76,处理玻璃废品,R38,Sol (max),301,0,1.0,0.75,2533
+77,Installing a modem,R38,Sol (max),301,0,1.0,0.0,3295
+78,安装柜门,R38,Sol (max),301,0,1.0,0.0,4807
+83,Store honey,R38,Sol (max),301,0,1.0,1.0,2495
+85,把脏餐具放进水槽,R38,Sol (max),301,0,1.0,0.25,10350
+87,Collecting aluminum cans,R38,Sol (max),301,0,1.0,0.16666666666666666,4056
+88,Rearrange your room,R38,Sol (max),301,0,1.0,0.3333333333333333,1847
+89,安装传真机,R38,Sol (max),301,0,1.0,1.0,3789
+97,Setup a bar for a cocktail party,R38,Sol (max),301,0,1.0,1.0,13355
+10,布置厨房咖啡角,R42,Astra (high),301,0,1.0,1.0,5593
+35,把相机装到三脚架上,R42,Astra (high),301,0,1.0,0.0,1875
+35,把相机装到三脚架上,R42,Sol (max),301,0,1.0,0.0,5199
+57,清扫车库,R42,Astra (high),301,0,1.0,0.0,6669
+57,清扫车库,R42,Sol (max),301,0,1.0,0.0,6521
+90,厨余堆肥,R42,Astra (high),301,0,1.0,1.0,3137
+90,厨余堆肥,R42,Sol (max),301,0,1.0,1.0,3444
+93,清洁键盘,R42,Astra (high),301,0,1.0,1.0,1148
+93,清洁键盘,R42,Sol (max),301,0,1.0,1.0,2322
+96,烹煮嫩茎西兰花,R42,Astra (high),301,0,1.0,1.0,3691
+96,烹煮嫩茎西兰花,R42,Sol (max),301,0,1.0,0.6363636363636364,6650
+10,布置厨房咖啡角,R42,Sol (max),301,0,1,0.6666666666666666,6373
+67,餐后食物装盒,R42,Sol (max),301,0,1,1.0,8536
+67,餐后食物装盒,R42,Astra (high),301,0,1,1.0,9972
+35,把相机装到三脚架上,R42,Astra (high),302,0,1,0.0,5867
+57,清扫车库,R42,Astra (high),302,0,1,0.0,6709
+4,Can meat,R42,Sol (max),301,0,1,0.0,9270
+33,Wash dog toys,R42,Sol (max),301,0,1,0.0,11009
+41,Cook cabbage,R42,Sol (max),301,0,1,1.0,7085
+49,Make pizza,R42,Sol (max),301,0,1,0.0,10492
+70,Thawing frozen food,R42,Sol (max),301,0,1,0.3333333333333333,12342
+71,Clean your rusty garden tools,R42,Sol (max),301,0,1,1.0,11806
+91,Store produce,R42,Sol (max),301,0,1,1.0,10253

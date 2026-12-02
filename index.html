@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hans" data-site="public">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task Replay · 任务回放</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="./favicon.svg">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="shell nav">
+    <a class="brand" href="#progress"><img src="./favicon.svg" alt="">Task <span>Replay</span></a>
+    <nav aria-label="主导航">
+      <a href="#progress">冲分进度</a><a href="#versions">批次对比</a><a href="#replay">逐题成绩</a>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <p id="notice" class="notice" role="status" hidden></p>
+  <section id="progress" class="page">
+    <div class="hero">
+      <div class="hero-copy">
+        <p>家务任务 · 评测记录</p>
+        <h1>Task Replay</h1>
+        <p class="hero-desc">探索 100 道家务任务的历史评测成绩，逐题查看模型表现。</p>
+        <div class="hero-meta"><span>R42 · 7 题 × 2 模型</span><span id="stamp"></span></div>
+      </div>
+      <button id="feature" class="hero-media" type="button" hidden>
+        <img id="feature-img" alt="厨房咖啡角的机器人第一视角">
+        <span class="feature-label"><span class="play-icon" aria-hidden="true">▶</span> 布置厨房咖啡角 · Astra (high)</span>
+      </button>
+    </div>
+    <div class="measures" id="measures"></div>
+    <section class="panel run-panel" aria-labelledby="r42-title">
+      <div class="section-head"><div><h2 id="r42-title">R42 同题对照</h2><p>7 道短预算题 · 所有分数均以原生回执为准</p><p id="paired-live"></p></div><a class="text-link" href="#replay">浏览全部任务</a></div>
+      <div class="table-wrap"><table id="live-table"><thead><tr><th>任务</th><th>Sol <small>max</small></th><th>Astra <small>high</small></th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </section>
+  <section id="versions" class="page" hidden>
+    <div class="page-head"><h1>批次对比</h1><p>同题、同实例的前后分数。范围不同的批次各自报告覆盖进度。</p></div>
+    <div class="version-steps" id="batches"></div>
+    <section class="panel">
+      <div class="section-head"><div><h2>R38 · 与历史回执配对</h2><p id="paired-caption"></p></div></div>
+      <div class="table-wrap"><table id="paired-table"><thead><tr><th>任务</th><th>实例</th><th>历史 Q</th><th>R38 Q</th><th>变化</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </section>
+  <section id="replay" class="page" hidden>
+    <div class="page-head"><h1>逐题成绩</h1><p>每道题一张卡。点开可以查看逐回合评分和已公开的录像。</p></div>
+    <div class="gallery-controls">
+      <label><span>搜索任务</span><input id="search" type="search" placeholder="题号、任务名"></label>
+      <label><span>版本</span><select id="run-filter"><option value="">所有版本</option></select></label>
+      <label><span>模型</span><select id="model-filter"><option value="">所有模型</option><option>Sol (max)</option><option>Astra (high)</option></select></label>
+      <label class="check"><input type="checkbox" id="evidence-only"><span>只看有动作及原生评分</span></label>
+    </div>
+    <div class="gallery-meta"><div><p id="gallery-count" aria-live="polite"></p><p>卡片数字为成功回合数 / 有效评分回合数，随当前筛选更新。各回合的预算倍率见详情。</p></div><a class="text-link" href="./scores.csv">成绩 CSV</a></div>
+    <div id="gallery" class="gallery"></div>
+  </section>
+</main>
+<footer class="shell foot"><span>Task Replay</span><span>任务评测记录</span></footer>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="detail-head"><div><p id="detail-label"></p><h2 id="detail-title"></h2></div><form method="dialog"><button type="submit">关闭</button></form></div>
+  <div class="detail-content">
+    <div class="video-pane"><video id="player" controls playsinline preload="metadata" hidden></video><p id="video-message" hidden></p><div id="run-meta"></div><a class="text-link" id="receipt-link" target="_blank" rel="noopener">原生评分回执</a></div>
+    <div class="attempt-pane"><h3>回合记录</h3><div id="attempts"></div></div>
+  </div>
+</dialog>
+</body>
+</html>
